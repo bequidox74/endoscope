@@ -17,4 +17,4 @@ class DataCommand(Command):
         )
 
     def execute(self, args: Namespace) -> None:
-        print(gamedata_to_json(args.path, args.what))
+        print(gamedata_to_json(args.input, args.what))

@@ -53,7 +53,7 @@ class Object:
     @staticmethod
     def read(br: BinaryReader) -> Object:
         return Object(
-            sprite=br.i16(),
+            sprite=br.u16(),
             x=br.i16(),
             y=br.i16(),
             room=br.i16(),

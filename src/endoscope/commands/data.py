@@ -1,3 +1,5 @@
+import dataclasses
+
 from collections.abc import Callable
 from pathlib import Path
 
@@ -25,12 +27,12 @@ def gamedata_to_json(pin: Path, what: list[str]) -> str:
 def _export_chars(gd: GameData) -> list[dict]:
     out: list[dict] = []
     for c in gd.characters:
-        cout = _char_to_dict(c)
+        cout = _char_to_dict(c, gd)
         out.append(cout)
     return out
 
 
-def _char_to_dict(c: Character) -> dict:
+def _char_to_dict(c: Character, gd: GameData) -> dict:
     cout: dict = {}
 
     cout["name"] = c.name
@@ -39,6 +41,14 @@ def _char_to_dict(c: Character) -> dict:
     cout["walkSpeed"] = c.walk_speed
     cout["walkSpeedY"] = c.walk_speed_y
     cout["baseline"] = c.baseline
+    cout["x"] = c.x
+    cout["y"] = c.y
+    cout["transparency"] = c.transparency
+    
+    try:
+        cout["talkColor"] = str(gd.setup.palette_colors[c.talk_color])
+    except:
+        cout["talkColorRaw"] = str(c.talk_color)
 
     cout["picXOffs"] = c.pic_xoffs
     cout["picYOffs"] = c.pic_yoffs
@@ -108,11 +118,27 @@ def _export_dialogue(gd: GameData) -> list:
     return out
 
 
+def _export_colors(gd: GameData) -> list:
+    out: list[str] = []
+    for c in gd.setup.palette_colors:
+        out.append(str(c))
+    return out
+
+
+def _export_audio(gd: GameData) -> list:
+    out: list[dict] = []
+    for clip in gd.audio_clips:
+        out.append(dataclasses.asdict(clip))
+    return out
+
+
 sections["chars"] = _export_chars
 sections["audio"] = _export_audio
 sections["labels"] = _export_gui_labels
 sections["items"] = _export_items
 sections["dialogue"] = _export_dialogue
+sections["colors"] = _export_colors
+sections["audio"] = _export_audio
 
 
 def get_available_sections() -> str:

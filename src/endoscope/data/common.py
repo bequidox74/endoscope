@@ -21,6 +21,9 @@ class ColorRGB(Color):
 
     def rgba_bytes(self) -> bytes:
         return bytes((self.r, self.g, self.b, 255))
+    
+    def __str__(self) -> str:
+        return f"{self.r:02X}{self.g:02X}{self.b:02X}"
 
 
 @dataclass
